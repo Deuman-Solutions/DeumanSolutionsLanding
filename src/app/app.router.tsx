@@ -1,33 +1,36 @@
 import { RouterProvider, createBrowserRouter } from "react-router";
 import { DeumanLayout } from "../landing/layout/DeumanLayout";
 import { Home } from "../landing/pages/Home/Home";
-import { Service } from "../landing/pages/service/Service";
-import { Portafolio } from "../landing/pages/portafolio/Portafolio";
 
-
+// Home se carga de inmediato (es la página de entrada); Servicios y Portafolio
+// se descargan solo cuando el usuario navega a ellas.
 const appRouter = createBrowserRouter([
   {
     path: "/",
-    element: <DeumanLayout/>,
+    element: <DeumanLayout />,
     children: [
-        {
-            index: true,
-            element: <Home/>
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        path: "service",
+        lazy: async () => {
+          const { Service } = await import("../landing/pages/service/Service");
+          return { Component: Service };
         },
-        {
-            path: "service",
-            element: <Service/>
+      },
+      {
+        path: "portafolio",
+        lazy: async () => {
+          const { Portafolio } = await import("../landing/pages/portafolio/Portafolio");
+          return { Component: Portafolio };
         },
-        {
-            path: "portafolio",
-            element: <Portafolio/>
-        }
-
-    ]
-  }  
-])
-
+      },
+    ],
+  },
+]);
 
 export function AppRouter() {
-  return <RouterProvider router={appRouter} />
+  return <RouterProvider router={appRouter} />;
 }

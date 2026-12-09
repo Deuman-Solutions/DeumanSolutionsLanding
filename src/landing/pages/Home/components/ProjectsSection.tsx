@@ -103,9 +103,12 @@ export function ProjectsSection() {
                 style={{ transitionDelay: `${project.delay}ms` }}
               >
                 <div className="aspect-video w-full relative">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                    style={{ backgroundImage: `url('${project.image}')` }}
+                  <img
+                    src={project.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div
                     className="absolute inset-0"
@@ -145,9 +148,12 @@ export function ProjectsSection() {
               >
                 <div className="h-full flex flex-col">
                   <div className="flex-grow relative overflow-hidden aspect-[4/5] md:aspect-auto">
-                    <div
-                      className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                      style={{ backgroundImage: `url('${project.image}')` }}
+                    <img
+                      src={project.image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
                   </div>
                   <div
