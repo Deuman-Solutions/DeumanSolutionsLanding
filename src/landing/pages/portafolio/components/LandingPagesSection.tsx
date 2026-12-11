@@ -12,31 +12,37 @@ const landingProjects: LandingProject[] = [
   {
     title: "El Avellano",
     description: "Página para una inmobiliaria que vende terrenos en el sur de chile.",
-    image: "/Landing-elavellano.PNG",
+    image: "/Landing-elavellano.webp",
     url: "https://www.elavellano.cl/",
   },
   {
     title: "Menu Restaurant",
     description: "Página web para un restaurante con menú interactivo.",
-    image: "/Landing-menurestaurant.png",
+    image: "/Landing-menurestaurant.webp",
     url: "https://menurestaurant.deumansolutions.cl/",
   },
   {
     title: "Clinica Dental",
     description: "Página web para una clínica dental con servicios modernos.",
-    image: "/Landing-ClinicaDental.png",
+    image: "/Landing-ClinicaDental.webp",
     url: "https://clinica-dental.deumansolutions.cl/",
   },
   {
-    title: "Proyecto 4",
-    description: "Descripción del proyecto próximamente.",
-    image: "/Landing-placeholder3.png",
-    url: null,
+    title: "Altura Constructora",
+    description: "Página para una constructora que muestra sus proyectos y recluta personal para sus obras.",
+    image: "/Landing-constructora.webp",
+    url: "https://constructora.deumansolutions.cl/",
   },
   {
-    title: "Proyecto 5",
-    description: "Descripción del proyecto próximamente.",
-    image: "/Landing-placeholder4.png",
+    title: "Prestige Legal",
+    description: "Página web para un bufete de abogados con áreas de práctica y agendamiento de consultas.",
+    image: "/Landing-abogado.webp",
+    url: "https://abogado.deumansolutions.cl/",
+  },
+  {
+    title: "Lair",
+    description: "Atelier especializado en la construcción y restauración de muebles modernos, accesibles y vintage.",
+    image: "/Landing-lair.webp",
     url: null,
   },
 ];
@@ -44,7 +50,7 @@ const landingProjects: LandingProject[] = [
 export function LandingPagesSection() {
   return (
     <section className="mb-32">
-      <SectionDivider title="Landing Pages" />
+      <SectionDivider title="Landing Pages" shape="cube" />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {landingProjects.map((project) => {
           const CardWrapper = project.url
@@ -76,9 +82,14 @@ export function LandingPagesSection() {
                         borderColor: "rgba(255,255,255,0.05)",
                       }}
                     >
-                      <div
-                        className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                        style={{ backgroundImage: `url('${project.image}')` }}
+                      <img
+                        src={project.image}
+                        alt={`Vista previa de ${project.title}`}
+                        loading="lazy"
+                        decoding="async"
+                        width={800}
+                        height={450}
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
                     {/* Meta */}

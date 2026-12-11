@@ -54,7 +54,7 @@ const ecommerceProjects: EcommerceProject[] = [
 export function EcommerceSection() {
   return (
     <section className="mb-32">
-      <SectionDivider title="E-commerce" />
+      <SectionDivider title="E-commerce" shape="octahedron" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {ecommerceProjects.map((project) => (
           <div key={project.title} className="tilt-card scroll-reveal">
@@ -68,9 +68,14 @@ export function EcommerceSection() {
                   borderColor: "rgba(255,255,255,0.05)",
                 }}
               >
-                <div
-                  className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                  style={{ backgroundImage: `url('${project.image}')` }}
+                <img
+                  src={project.image}
+                  alt={`Vista previa de ${project.title}`}
+                  loading="lazy"
+                  decoding="async"
+                  width={800}
+                  height={450}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
               {/* Content — below image */}
